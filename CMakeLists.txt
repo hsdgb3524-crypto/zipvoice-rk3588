@@ -24,13 +24,23 @@ if(OpenSSL_FOUND)
 endif()
 set_target_properties(zipvoice_rknn PROPERTIES VERSION 0.2.0 SOVERSION 0)
 set_target_properties(zipvoice_rknn PROPERTIES INSTALL_RPATH "${ZV_INSTALL_RPATH}" BUILD_RPATH "${ZV_INSTALL_RPATH}")
+# Some distributions (e.g. pip onnxruntime wheels) ship libonnxruntime.so.<ver>
+# with SONAME libonnxruntime.so.1 but without a libonnxruntime.so.1 symlink.
+# Provide a build-time rpath-link directory so linking CLI binaries succeeds
+# without altering INSTALL_RPATH or DT_NEEDED.
+get_filename_component(ZV_ORT_DIR "${ORT_LIBRARY}" DIRECTORY)
+set(ZV_ORT_LINK_DIR "${CMAKE_CURRENT_BINARY_DIR}/ort_link")
+file(MAKE_DIRECTORY "${ZV_ORT_LINK_DIR}")
+file(CREATE_LINK "${ORT_LIBRARY}" "${ZV_ORT_LINK_DIR}/libonnxruntime.so.1" SYMBOLIC)
 add_executable(zipvoice_tts examples/tts_cli.cpp)
 target_include_directories(zipvoice_tts PRIVATE third_party/nlohmann/include)
 target_link_libraries(zipvoice_tts PRIVATE zipvoice_rknn)
+target_link_options(zipvoice_tts PRIVATE "LINKER:-rpath-link,${ZV_ORT_LINK_DIR}" "LINKER:-rpath-link,${ZV_ORT_DIR}")
 set_target_properties(zipvoice_tts PROPERTIES INSTALL_RPATH "$ORIGIN/../lib;${ZV_INSTALL_RPATH}" BUILD_RPATH "${ZV_INSTALL_RPATH}")
 add_executable(zipvoice_agent examples/agent_cli.cpp)
 target_include_directories(zipvoice_agent PRIVATE third_party/nlohmann/include)
 target_link_libraries(zipvoice_agent PRIVATE zipvoice_rknn)
+target_link_options(zipvoice_agent PRIVATE "LINKER:-rpath-link,${ZV_ORT_LINK_DIR}" "LINKER:-rpath-link,${ZV_ORT_DIR}")
 set_target_properties(zipvoice_agent PROPERTIES INSTALL_RPATH "$ORIGIN/../lib;${ZV_INSTALL_RPATH}" BUILD_RPATH "${ZV_INSTALL_RPATH}")
 install(TARGETS zipvoice_rknn zipvoice_tts zipvoice_agent LIBRARY DESTINATION lib RUNTIME DESTINATION bin)
 install(FILES include/zipvoice_rknn.h include/zipvoice_rknn.hpp include/zipvoice_pcm_queue.hpp DESTINATION include)
