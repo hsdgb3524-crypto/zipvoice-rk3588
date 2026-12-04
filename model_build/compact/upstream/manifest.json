@@ -1,0 +1,64 @@
+{
+  "caveat": "Script and artifact hashes are recorded; exact rebuild reproducibility also depends on the original environment and inputs.",
+  "conversion_stages": 5,
+  "host": "aa-MECHREVO",
+  "inference_euler_steps": 4,
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "optimization_level": 3,
+  "patches": {
+    "common.patch": "2ec056fb0c8096ba8d6fde583dd7a258b5ac60658ec9de7d81ff9f82ad429c75",
+    "zipformer.patch": "2774a4002a614ea75e780d881f2dce74a6b5507613c8e3dcc09d5025aca24b93"
+  },
+  "permanent_source_dir": "<PROJECT_ROOT>/model_sources/zipvoice_distill_20261107",
+  "precision": "FP16",
+  "project_root": "<PROJECT_ROOT>",
+  "schema_version": 1,
+  "scripts": {
+    "conv_turbo.py": {
+      "path": "<PROJECT_ROOT>/research_20261107/zipvoice_sdk/model_build/conv_turbo.py",
+      "sha256": "eb8a6c4418d5596dfc133f736f55b5cd3915772e7a0cd0e3477215433f7cd899"
+    },
+    "export_masked.py": {
+      "path": "<PROJECT_ROOT>/research_20261107/zipvoice_sdk/model_build/export_masked.py",
+      "sha256": "bf58d4df9da14a3d5b5c12c3541966e01df5dcf47b7a7d04c6c1278f55f89ac2"
+    },
+    "fix_relpos.py": {
+      "path": "<PROJECT_ROOT>/research_20261107/zipvoice_sdk/model_build/fix_relpos.py",
+      "sha256": "b0ae0253db54932be274055b497153c2f40b24437fa94c0e7d98561102d3a1d2"
+    },
+    "fix_softplus.py": {
+      "path": "<PROJECT_ROOT>/research_20261107/zipvoice_sdk/model_build/fix_softplus.py",
+      "sha256": "8a5f90e4f37a1aef5ab2b4d42b0a792bb46ffbe4b18b188804bbcc0944e3952a"
+    },
+    "fold_shape_chain.py": {
+      "path": "<PROJECT_ROOT>/research_20261107/zipvoice_sdk/model_build/fold_shape_chain.py",
+      "sha256": "02b044ca1d97af7f7695e8fb51ae9497e2701c43b6d6423d832cb1f451073174"
+    }
+  },
+  "target_platform": "RK3588",
+  "toolkit_version": "2.3.2",
+  "upstream_archive": {
+    "kind": "git_bundle",
+    "path": "<PROJECT_ROOT>/model_sources/zipvoice_distill_20261107/upstream.bundle",
+    "sha256": "532a6e375fed7c7da4091cb8b4c705a5493c3a0e346711e19f7cd60cbbebce06"
+  },
+  "upstream_commit": "2f7326fbfe999a3ad179e3f1af82a424d4a62819",
+  "upstream_status_at_capture": [
+    " M zipvoice/models/modules/zipformer.py",
+    " M zipvoice/utils/common.py"
+  ],
+  "weights": {
+    "model.json": {
+      "path": "<PROJECT_ROOT>/model_sources/zipvoice_distill_20261107/model.json",
+      "sha256": "6aa1712ffa270a6f01885bdb51b2f466cf758e9489f62146faeb4113fc27dfaf"
+    },
+    "model.safetensors": {
+      "path": "<PROJECT_ROOT>/model_sources/zipvoice_distill_20261107/model.safetensors",
+      "sha256": "6a2580c60d47997be75e0b945740169efa2c151cb7f4f0c1b63ddd6ab76dd789"
+    },
+    "tokens.txt": {
+      "path": "<PROJECT_ROOT>/model_sources/zipvoice_distill_20261107/tokens.txt",
+      "sha256": "ce98c1afc5f7a20c2484dffdd68a1fff0a4a2cc707328833750c4476c37cdbda"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+ZipVoice RK3588 SDK
+Copyright 2026 hsdgb3524-crypto
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes or references third-party materials under their own licenses,
+which remain governed by their respective terms:
+
+1. Upstream ZipVoice patches and provenance (`model_build/compact/upstream/`):
+   - k2-fsa/ZipVoice — Apache License 2.0
+   - Note: Pre-trained ZipVoice model weights (trained on the Emilia dataset) are NOT
+     included in this repository and are distributed upstream under CC-BY-NC
+     (non-commercial). Deployers must obtain weights separately and comply with the
+     applicable model license.
+
+2. Third-party headers and libraries (`third_party/`):
+   - sherpa-onnx C API header (`third_party/sherpa_onnx/`) — Apache License 2.0
+   - ONNX Runtime headers (`third_party/onnxruntime/`) — MIT License
+   - nlohmann/json (`third_party/nlohmann/`) — MIT License
+   - utf8proc (`third_party/utf8proc/`) — MIT License
+   - PicoSHA2 (`third_party/picosha2/`) — MIT License
+   - Rockchip RKNN API header (`third_party/rknn/`) — Rockchip Electronics Co., Ltd.
+     Copyright Statement (proprietary, All rights reserved; see `third_party/rknn/LICENSE`).
+     Not covered by the Apache-2.0 license of this repository.
+
+3. External runtime models (NOT distributed in this repository):
+   - Vocos vocoder — MIT License (charactr-platform)
+   - SenseVoice ASR (optional) — FunASR Model License (Alibaba Tongyi Lab)
+   - UVR-MDX-Net vocal separator (optional) — MIT License (Ultimate Vocal Remover)

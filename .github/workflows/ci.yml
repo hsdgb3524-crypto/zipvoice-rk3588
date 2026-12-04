@@ -1,0 +1,30 @@
+name: SDK CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ONNX Runtime for the Linux build
+        run: |
+          python -m pip install --only-binary=:all: --no-deps onnxruntime==1.23.2
+          ort=$(python -c "from importlib.metadata import distribution; print(distribution('onnxruntime').locate_file('onnxruntime/capi/libonnxruntime.so.1.23.2'))")
+          test -f "$ort"
+          echo "ORT_LIBRARY=$ort" >> "$GITHUB_ENV"
+      - name: Build and run CPU and fake RKNN tests
+        run: bash tools/build_native.sh
+      - name: Check API entry points
+        run: |
+          python -m py_compile api/server.py api/pack_bundle.py
+          sh -n bin/run_api
+          sh -n bin/install_api_service
+          ./bin/run_api --help
+          python api/pack_bundle.py --help

@@ -1,0 +1,18 @@
+diff --git a/zipvoice/utils/common.py b/zipvoice/utils/common.py
+index 75a33d9..944db37 100644
+--- a/zipvoice/utils/common.py
++++ b/zipvoice/utils/common.py
+@@ -18,7 +18,12 @@ from packaging import version
+ from torch import distributed as dist
+ from torch import nn
+ from torch.nn.parallel import DistributedDataParallel as DDP
+-from torch.utils.tensorboard import SummaryWriter
++try:
++    from torch.utils.tensorboard import SummaryWriter
++except Exception:
++    class SummaryWriter:
++        def __init__(self, *a, **k):
++            raise RuntimeError("tensorboard unavailable")
+ 
+ 
+ if hasattr(torch.amp, "GradScaler"):

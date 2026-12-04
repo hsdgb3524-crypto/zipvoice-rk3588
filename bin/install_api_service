@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+STATE="$HOME/.local/share/zipvoice-api"
+UNIT_DIR="$HOME/.config/systemd/user"
+mkdir -p "$STATE" "$UNIT_DIR"
+if [ -L "$STATE/current" ]; then
+    if [ "$(readlink "$STATE/current")" != "$ROOT" ]; then
+        echo "A different ZipVoice release is registered in $STATE/current" >&2
+        exit 1
+    fi
+else
+    ln -s "$ROOT" "$STATE/current"
+fi
+install -m 644 "$ROOT/api/zipvoice-api.service" "$UNIT_DIR/zipvoice-api.service"
+systemctl --user daemon-reload
+systemctl --user start zipvoice-api.service

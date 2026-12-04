@@ -1,0 +1,5 @@
+# Preserve the audited source bytes, including original third-party notices.
+* -text
+*.sh text eol=lf
+/bin/* text eol=lf
+/.github/workflows/*.yml text eol=lf
